@@ -1,26 +1,127 @@
-# WorkHub Capstone
+# WorkHub – Capstone Planning
 
-## Overview
+## Week 4 – Day 16
 
-WorkHub is a project and task management application built as part of the BOBSEV bootcamp capstone.
+## Project Overview
 
-The project includes frontend, backend API, database integration, authentication, and documentation-first development.
+Day 16 focused on understanding the WorkHub capstone specification before development. The objective was to read the specification carefully, create a development plan, identify the required screens, API endpoints, and database tables, and build the first small feature according to the specification without adding extra functionality.
 
+---
 
-## Day 16 Progress
+## Learning Objectives
 
-Completed:
+* Read and understand the WorkHub specification.
+* Convert requirements into a clear development plan.
+* Build only what is described in the specification.
+* Trace implementation back to documented requirements.
+* Document questions for unclear requirements.
 
-- Created capstone project repository
-- Created development plan
-- Documented screens, APIs, and database tables
-- Added acceptance criteria
-- Identified specification questions
+---
 
+## Tasks Completed
 
-## Technologies
+* Read the complete WorkHub capstone specification.
+* Identified all required application screens.
+* Listed required API endpoints.
+* Identified database tables and fields.
+* Restated the acceptance criteria.
+* Created a day-by-day development plan.
+* Documented questions about unclear requirements.
+* Built the first login screen shell.
+* Avoided adding features outside the specification.
 
-- React / Next.js
-- Node.js
-- Supabase PostgreSQL
-- Git and GitHub
+---
+
+## Required Screens
+
+* Login
+* Dashboard
+* Projects
+* Tasks
+* Timesheet Entry
+
+---
+
+## Required API Endpoints
+
+* Login
+* Projects
+* Tasks
+* Timesheet Entries
+
+---
+
+## Database Tables
+
+* Employees
+* Projects
+* Tasks
+* Timesheet Entries
+
+---
+
+## First Slice Completed
+
+The Login screen shell was created according to the specification with:
+
+* Email input
+* Password input
+* Login button
+
+---
+
+## Technologies Used
+
+* Next.js
+* React
+* TypeScript
+* Tailwind CSS
+* Git
+* GitHub
+
+---
+
+## Project Files
+
+* PLAN.md
+* README.md
+* REFLECTION.md
+* QUESTIONS.md
+
+---
+
+## Running the Project
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+---
+
+## Deliverables
+
+* Build plan
+* Login screen shell
+* Questions document
+* README documentation
+* Reflection document
+
+---
+
+## Status
+
+Day 16 planning and first capstone slice completed successfully.
