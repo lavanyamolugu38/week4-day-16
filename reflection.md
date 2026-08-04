@@ -1,18 +1,13 @@
-# Day 16 Reflection
+# Day 17 Reflection
 
-## 1. How is building from a spec different from building from my head?
+## Which screen was hardest and why?
 
-Building from a specification helps me understand requirements before writing code.
-It prevents guessing and ensures that the feature matches what is actually needed.
+The Timesheet Entry screen was the most challenging because it required multiple controlled inputs, client-side validation, and proper state management. Ensuring all validation rules were applied correctly took the most effort.
 
+## Did my Week 2 skills hold up?
 
-## 2. What did I almost add that was not in the spec?
+Yes. The React, Next.js, TypeScript, and component-based development skills learned in Week 2 helped me build the frontend efficiently. Using hooks, routing, and reusable components made the implementation easier.
 
-I avoided adding extra features such as additional login options,
-extra dashboard features, and unnecessary improvements because they were not part of the requirements.
+## Did AI drift from the spec?
 
-
-## 3. Did AI try to add extra features?
-
-AI can sometimes suggest additional features that are not required.
-I learned to verify AI suggestions with the specification before using them.
+AI provided useful code suggestions, but I carefully verified the output against the project requirements. I ensured that the validation rules, screen structure, and TypeScript types matched the specification before using the code.

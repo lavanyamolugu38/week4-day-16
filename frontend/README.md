@@ -1,75 +1,127 @@
-# React + TypeScript + Vite
+# WorkHub – Capstone Planning
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Week 4 – Day 16
 
-Currently, two official plugins are available:
+## Project Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Day 16 focused on understanding the WorkHub capstone specification before development. The objective was to read the specification carefully, create a development plan, identify the required screens, API endpoints, and database tables, and build the first small feature according to the specification without adding extra functionality.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Learning Objectives
 
-## Expanding the ESLint configuration
+* Read and understand the WorkHub specification.
+* Convert requirements into a clear development plan.
+* Build only what is described in the specification.
+* Trace implementation back to documented requirements.
+* Document questions for unclear requirements.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tasks Completed
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+* Read the complete WorkHub capstone specification.
+* Identified all required application screens.
+* Listed required API endpoints.
+* Identified database tables and fields.
+* Restated the acceptance criteria.
+* Created a day-by-day development plan.
+* Documented questions about unclear requirements.
+* Built the first login screen shell.
+* Avoided adding features outside the specification.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
 
+## Required Screens
+
+* Login
+* Dashboard
+* Projects
+* Tasks
+* Timesheet Entry
+
+---
+
+## Required API Endpoints
+
+* Login
+* Projects
+* Tasks
+* Timesheet Entries
+
+---
+
+## Database Tables
+
+* Employees
+* Projects
+* Tasks
+* Timesheet Entries
+
+---
+
+## First Slice Completed
+
+The Login screen shell was created according to the specification with:
+
+* Email input
+* Password input
+* Login button
+
+---
+
+## Technologies Used
+
+* Next.js
+* React
+* TypeScript
+* Tailwind CSS
+* Git
+* GitHub
+
+---
+
+## Project Files
+
+* PLAN.md
+* README.md
+* REFLECTION.md
+* QUESTIONS.md
+
+---
+
+## Running the Project
+
+Install dependencies:
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Start the development server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+---
+
+## Deliverables
+
+* Build plan
+* Login screen shell
+* Questions document
+* README documentation
+* Reflection document
+
+---
+
+## Status
+
+Day 16 planning and first capstone slice completed successfully.
