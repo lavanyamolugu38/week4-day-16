@@ -145,3 +145,208 @@ http://localhost:3000
 * REFLECTION.md
 * GitHub branch
 * Pull Request
+
+
+# WorkHub Slice – Day 18 Backend & End-to-End Integration
+
+## Overview
+
+WorkHub is an Employee Timesheet Management System built using **Next.js**, **Node.js**, **Express**, and **Supabase**. The application allows authenticated users to log in, view projects and tasks, and manage timesheet entries through a protected REST API.
+
+---
+
+## Tech Stack
+
+### Frontend
+
+* Next.js 16
+* React
+* TypeScript
+* Tailwind CSS
+
+### Backend
+
+* Node.js
+* Express.js
+* JWT Authentication
+
+### Database
+
+* Supabase PostgreSQL
+
+---
+
+## Features
+
+* User Login
+* JWT Authentication
+* Protected API Routes
+* Dashboard
+* Projects Page
+* Tasks Page
+* Timesheets Page
+* Employees Page
+* Reports Page
+* Settings Page
+* Sidebar Navigation
+* Logout Functionality
+
+---
+
+## API Endpoints
+
+### Authentication
+
+POST /login
+
+Returns a JWT token after successful authentication.
+
+---
+
+### Projects
+
+GET /projects
+
+Returns all projects for authenticated users.
+
+---
+
+### Tasks
+
+GET /tasks
+
+Returns all tasks for authenticated users.
+
+---
+
+### Timesheets
+
+POST /timesheets
+
+Creates a new timesheet entry.
+
+---
+
+## Environment Variables
+
+Create a `.env` file in the backend.
+
+```env
+SUPABASE_URL=your_supabase_url
+SUPABASE_KEY=your_supabase_service_role_key
+JWT_SECRET=your_secret_key
+PORT=3000
+```
+
+---
+
+## Installation
+
+### Backend
+
+```bash
+cd timesheet-api
+npm install
+npm start
+```
+
+Backend runs on:
+
+```
+http://localhost:3000
+```
+
+---
+
+### Frontend
+
+```bash
+cd frontend-next
+npm install
+npm run dev
+```
+
+Frontend runs on:
+
+```
+http://localhost:3001
+```
+
+---
+
+## End-to-End Flow
+
+1. User logs in.
+2. Backend validates credentials.
+3. JWT token is generated.
+4. Frontend stores the token.
+5. Protected API requests include the Authorization header.
+6. Projects and tasks are loaded.
+7. User submits a timesheet.
+8. Data is stored in Supabase.
+9. Dashboard reflects the updated information.
+
+---
+
+## Project Structure
+
+```
+workhub-slice/
+
+├── frontend-next/
+│   ├── app/
+│   ├── components/
+│   └── package.json
+│
+├── timesheet-api/
+│   ├── routes/
+│   ├── middleware/
+│   ├── config/
+│   └── index.js
+│
+├── README.md
+└── reflection.md
+```
+
+---
+
+## Testing
+
+Completed tests:
+
+* Login API
+* Protected Routes
+* Projects API
+* Tasks API
+* Timesheet API
+* Dashboard Integration
+* Frontend Navigation
+* Logout
+
+---
+
+## Security
+
+* JWT Authentication
+* Protected Routes
+* Environment Variables
+* No secrets committed to GitHub
+
+---
+
+## Future Improvements
+
+* Real-time dashboard statistics
+* Charts and analytics
+* Search and filtering
+* Pagination
+* User profile management
+* Notifications
+
+---
+
+## Author
+
+Lavanya Molugu
+
+Week 4 – Day 18 Capstone Integration
