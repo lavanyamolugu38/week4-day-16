@@ -1,352 +1,290 @@
-# WorkHub – Capstone Frontend
-
-## Week 4 – Day 17
-
-### Project Overview
-
-WorkHub is a frontend application built using **Next.js**, **React**, **TypeScript**, and **Tailwind CSS**. The objective of Day 17 was to build the frontend screens of the WorkHub Vertical Slice, implement navigation between screens, and prepare the application for backend API integration.
-
----
-
-## Learning Objectives
-
-* Build the WorkHub frontend using Next.js and TypeScript.
-* Create reusable and typed React components.
-* Implement navigation between application screens.
-* Add client-side validation for forms.
-* Design responsive layouts using Tailwind CSS.
-
----
-
-## Features Implemented
-
-### Login Screen
-
-* Email input
-* Password input
-* Login button
-* Client-side validation
-* Navigation to Dashboard
-
-### Dashboard Screen
-
-* Welcome section
-* Summary cards
-* Navigation to other modules
-
-### Projects Screen
-
-* Display list of projects
-* Reusable project cards
-
-### Tasks Screen
-
-* Display project tasks
-* Typed task data
-
-### Timesheet Entry Screen
-
-* Project selection
-* Task selection
-* Hours input
-* Date input
-* Client-side validation
-
----
-
-## Validation Rules
-
-* All fields are required.
-* Hours must be greater than 0.
-* Hours must not exceed 24.
-* Date cannot be in the future.
-* Invalid forms cannot be submitted.
-
----
-
-## Technologies Used
-
-* Next.js
-* React
-* TypeScript
-* Tailwind CSS
-* npm
-
----
-
-## Project Structure
-
-```text
-app/
-├── dashboard/
-│   └── page.tsx
-├── login/
-│   └── page.tsx
-├── projects/
-│   └── page.tsx
-├── tasks/
-│   └── page.tsx
-├── timesheet/
-│   └── page.tsx
-├── globals.css
-├── layout.tsx
-└── page.tsx
-```
-
----
-
-## Navigation Flow
-
-```text
-Login
-   ↓
-Dashboard
-   ↓
-Projects
-   ↓
-Tasks
-   ↓
-Timesheet Entry
-```
-
----
-
-## How to Run
-
-1. Install dependencies
-
-```bash
-npm install
-```
-
-2. Start the development server
-
-```bash
-npm run dev
-```
-
-3. Open the application
-
-```text
-http://localhost:3000
-```
-
----
-
-## Deliverables
-
-* Capstone frontend
-* Login screen
-* Dashboard screen
-* Projects screen
-* Tasks screen
-* Timesheet Entry screen
-* README.md
-* REFLECTION.md
-* GitHub branch
-* Pull Request
-
-
-# WorkHub Slice – Day 18 Backend & End-to-End Integration
+# WorkHub — Day 19: Testing, Code Review & AI Verification
 
 ## Overview
 
-WorkHub is an Employee Timesheet Management System built using **Next.js**, **Node.js**, **Express**, and **Supabase**. The application allows authenticated users to log in, view projects and tasks, and manage timesheet entries through a protected REST API.
+Day 19 focuses on making the WorkHub capstone trustworthy and submission-ready by adding tests, reviewing the code, verifying AI-generated code, fixing issues, and cleaning up the project.
 
----
+The main focus of this day was the Timesheet API and its critical paths.
 
-## Tech Stack
+## Learning Objectives
 
-### Frontend
+* Test critical application paths.
+* Test authentication and validation.
+* Test successful timesheet creation.
+* Review code for naming, structure, duplication, and clarity.
+* Verify AI-generated code before using it.
+* Fix issues found during code review.
+* Check that no secrets are committed to the repository.
+* Prepare the project for final submission.
 
-* Next.js 16
-* React
-* TypeScript
-* Tailwind CSS
-
-### Backend
+## Technologies Used
 
 * Node.js
 * Express.js
-* JWT Authentication
-
-### Database
-
-* Supabase PostgreSQL
-
----
-
-## Features
-
-* User Login
-* JWT Authentication
-* Protected API Routes
-* Dashboard
-* Projects Page
-* Tasks Page
-* Timesheets Page
-* Employees Page
-* Reports Page
-* Settings Page
-* Sidebar Navigation
-* Logout Functionality
-
----
-
-## API Endpoints
-
-### Authentication
-
-POST /login
-
-Returns a JWT token after successful authentication.
-
----
-
-### Projects
-
-GET /projects
-
-Returns all projects for authenticated users.
-
----
-
-### Tasks
-
-GET /tasks
-
-Returns all tasks for authenticated users.
-
----
-
-### Timesheets
-
-POST /timesheets
-
-Creates a new timesheet entry.
-
----
-
-## Environment Variables
-
-Create a `.env` file in the backend.
-
-```env
-SUPABASE_URL=your_supabase_url
-SUPABASE_KEY=your_supabase_service_role_key
-JWT_SECRET=your_secret_key
-PORT=3000
-```
-
----
-
-## Installation
-
-### Backend
-
-```bash
-cd timesheet-api
-npm install
-npm start
-```
-
-Backend runs on:
-
-```
-http://localhost:3000
-```
-
----
-
-### Frontend
-
-```bash
-cd frontend-next
-npm install
-npm run dev
-```
-
-Frontend runs on:
-
-```
-http://localhost:3001
-```
-
----
-
-## End-to-End Flow
-
-1. User logs in.
-2. Backend validates credentials.
-3. JWT token is generated.
-4. Frontend stores the token.
-5. Protected API requests include the Authorization header.
-6. Projects and tasks are loaded.
-7. User submits a timesheet.
-8. Data is stored in Supabase.
-9. Dashboard reflects the updated information.
-
----
+* Supabase
+* PostgreSQL
+* Jest
+* Supertest
+* JSON Web Token (JWT)
+* dotenv
 
 ## Project Structure
 
-```
-workhub-slice/
-
-├── frontend-next/
-│   ├── app/
-│   ├── components/
-│   └── package.json
-│
-├── timesheet-api/
-│   ├── routes/
-│   ├── middleware/
-│   ├── config/
-│   └── index.js
-│
+```text
+timesheet-api/
+├── config/
+│   └── supabase.js
+├── middleware/
+│   └── auth.js
+├── routes/
+│   └── timesheets.js
+├── tests/
+│   └── timesheets.test.js
+├── .env
+├── index.js
+├── package.json
 ├── README.md
-└── reflection.md
+├── reflection.md
+├── review-notes.md
+└── ai-verification.md
 ```
 
----
+## Timesheet API
+
+### GET `/timesheets`
+
+Returns the available timesheet entries.
+
+### POST `/timesheets`
+
+Creates a new timesheet entry.
+
+Required fields:
+
+```json
+{
+  "employee_id": 1,
+  "project_id": 11,
+  "task_id": 1,
+  "hours": 2,
+  "work_date": "2026-08-13"
+}
+```
+
+Authentication is required for this endpoint.
+
+### PUT `/timesheets/:id`
+
+Updates an existing timesheet entry.
+
+### DELETE `/timesheets/:id`
+
+Deletes an existing timesheet entry.
+
+## Authentication
+
+The POST `/timesheets` endpoint requires a JWT authentication token.
+
+The request uses:
+
+```text
+Authorization: Bearer <token>
+```
+
+A request without authentication returns:
+
+```text
+401 Unauthorized
+```
+
+## Validation
+
+The API validates the required timesheet fields:
+
+* `employee_id`
+* `project_id`
+* `task_id`
+* `hours`
+* `work_date`
+
+If required fields are missing, the API returns:
+
+```text
+400 Bad Request
+```
+
+## Supabase Configuration
+
+The application uses environment variables for Supabase and JWT configuration.
+
+Example:
+
+```text
+SUPABASE_URL=your_supabase_project_url
+SUPABASE_SERVICE_ROLE_KEY=your_server_side_key
+JWT_SECRET=your_jwt_secret
+```
+
+Actual credentials must not be committed to Git.
+
+The `.env` file should remain private.
+
+## Row Level Security
+
+Row Level Security (RLS) is enabled on the `timesheet_entries` table.
+
+The required INSERT policy was verified during testing so that the API can create timesheet entries successfully.
 
 ## Testing
 
-Completed tests:
+Tests were created using **Jest** and **Supertest**.
 
-* Login API
-* Protected Routes
-* Projects API
-* Tasks API
-* Timesheet API
-* Dashboard Integration
-* Frontend Navigation
-* Logout
+Run the test suite with:
 
----
+```bash
+npm test
+```
 
-## Security
+### Tests Implemented
 
-* JWT Authentication
-* Protected Routes
-* Environment Variables
-* No secrets committed to GitHub
+#### 1. Authentication Test
 
----
+Verifies that `POST /timesheets` rejects a request without an authentication token.
 
-## Future Improvements
+Expected result:
 
-* Real-time dashboard statistics
-* Charts and analytics
-* Search and filtering
-* Pagination
-* User profile management
-* Notifications
+```text
+401
+```
 
----
+#### 2. Validation Test
 
-## Author
+Verifies that a timesheet with missing required fields is rejected.
 
-Lavanya Molugu
+Expected result:
 
-Week 4 – Day 18 Capstone Integration
+```text
+400
+```
+
+#### 3. Successful Time Log Test
+
+Verifies that an authenticated user can successfully create a timesheet entry.
+
+Expected result:
+
+```text
+200
+```
+
+## Final Test Result
+
+```text
+PASS  tests/timesheets.test.js
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+```
+
+All tests passed successfully.
+
+## Self Code Review
+
+The code was reviewed for:
+
+* Naming clarity
+* API structure
+* Validation
+* Authentication
+* Error handling
+* Database interaction
+* Duplicate or unnecessary code
+* Environment variable usage
+* Security issues
+
+Issues found during the review were documented in:
+
+```text
+review-notes.md
+```
+
+## AI Verification
+
+AI-generated suggestions were reviewed before applying them.
+
+The verification process included:
+
+* Checking whether suggested problems actually existed.
+* Comparing suggested changes with the existing project code.
+* Testing changes instead of blindly trusting them.
+* Checking Supabase configuration and RLS behavior.
+* Understanding each change before applying it.
+
+The AI verification details are documented in:
+
+```text
+ai-verification.md
+```
+
+## Security Check
+
+Sensitive credentials must not be committed to Git.
+
+Before submission, check the repository for:
+
+* Supabase keys
+* JWT secrets
+* Passwords
+* API keys
+* Other private credentials
+
+Use environment variables for sensitive configuration.
+
+## Day 19 Deliverables
+
+* [x] Tests for timesheet validation
+* [x] Authentication test
+* [x] Successful time-log test
+* [x] Full test suite passing
+* [x] Self code review
+* [x] Issues identified and fixed
+* [x] AI-generated code verified
+* [x] README updated
+* [x] Reflection prepared
+
+Additional submission files:
+
+* `review-notes.md`
+* `ai-verification.md`
+* `reflection.md`
+* Test screenshot
+* AI prompt log
+* Pull Request
+
+## How to Run
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Configure the required environment variables in `.env`.
+
+Start the API:
+
+```bash
+npm start
+```
+
+Run the tests:
+
+```bash
+npm test
+```
+
+## Day 19 Status
+
+The Timesheet API critical paths have been tested and verified.
+
+**Final test status: 3/3 tests passing.**

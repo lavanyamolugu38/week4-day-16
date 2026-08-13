@@ -1,60 +1,25 @@
-# Day 17 Reflection
+# Day 19 Reflection
 
-## Which screen was hardest and why?
+## What did my self-review catch that I'd missed?
 
-The Timesheet Entry screen was the most challenging because it required multiple controlled inputs, client-side validation, and proper state management. Ensuring all validation rules were applied correctly took the most effort.
+My self-review helped me identify issues in the timesheet API, including mismatched field names, validation problems, and Supabase configuration issues. I also checked the API structure, authentication, database interaction, and error handling instead of relying only on the tests.
 
-## Did my Week 2 skills hold up?
+## Which AI verification check saved me?
 
-Yes. The React, Next.js, TypeScript, and component-based development skills learned in Week 2 helped me build the frontend efficiently. Using hooks, routing, and reusable components made the implementation easier.
+The most useful AI verification check was verifying every suggested change against the actual project code and Supabase configuration. This helped identify that some changes were not related to the real problem and that the actual failure was caused by the Supabase API key and Row Level Security configuration.
 
-## Did AI drift from the spec?
+## Is my code something I'd be proud to show?
 
-AI provided useful code suggestions, but I carefully verified the output against the project requirements. I ensured that the validation rules, screen structure, and TypeScript types matched the specification before using the code.
+Yes. The main timesheet API flow is tested and working, and all three Jest tests pass. I also verified authentication, required-field validation, successful time-log creation, Supabase configuration, and RLS behavior before considering the work complete.
 
+## Day 19 Summary
 
+Today I learned that testing is not only about making tests pass. I need to review the code, verify AI-generated suggestions, check configuration and security, and understand the reason behind every fix.
 
-# Day 18 Reflection
+The final test result was:
 
-## 1. What broke when I connected front to back, and how did I fix it?
+```text
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+```
 
-While integrating the frontend with the backend, I faced issues with CORS, JWT authentication, and protected API routes. I fixed these problems by enabling CORS in the Express server, sending the JWT token in the Authorization header, and validating the token before accessing protected endpoints.
-
----
-
-## 2. How does the whole application fit together now?
-
-The application now works as a complete end-to-end system. The user logs in, receives a JWT token, and uses it to access protected APIs. The frontend communicates with the Express backend, which retrieves and stores data in Supabase. This allows authenticated users to manage projects, tasks, and timesheet entries securely.
-
----
-
-## 3. Did AI forget the authentication header or error handling?
-
-Yes. Some AI-generated examples initially missed the Authorization header or did not include proper loading and error handling. I verified the code before using it, ensured the JWT token was sent correctly, and added loading and error states to improve the user experience.
-
----
-
-## What I Learned Today
-
-* How frontend and backend communicate using REST APIs.
-* How JWT authentication protects API endpoints.
-* How to connect Next.js with an Express backend.
-* How to use Supabase as the project database.
-* How to debug integration issues such as CORS and authentication.
-* The importance of environment variables for protecting sensitive information.
-
----
-
-## Challenges Faced
-
-* CORS configuration
-* JWT token validation
-* API integration
-* Route protection
-* Backend debugging
-
----
-
-## Outcome
-
-I successfully completed the backend integration, connected the frontend with protected APIs, and built an end-to-end workflow where authenticated users can access application features securely.
